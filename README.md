@@ -112,9 +112,3 @@ The project can be deployed to any platform that supports Next.js:
 ## License
 
 This project is open source and available under the [MIT License](LICENSE).
-
-## Contact
-
-VANN Seavlong - vannseavlong@gmail.com
-
-Project Link: [https://github.com/vannseavlong/portfolio](https://github.com/vannseavlong/portfolio)

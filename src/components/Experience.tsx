@@ -96,8 +96,7 @@ const Experience = () => {
   const internshipExperiences = [
     {
       title: "Umami: Admin Portal & SRS Document",
-      company:
-        "Dojology Technologies and Ventures",
+      company: "Dojology Technologies and Ventures",
       duration: "Present",
       description:
         "The Umami Admin Portal is a centralized dashboard that allows administrators to create an account for a merchant, monitor the merchant account, manage users, access reports and analytics, and ensure system security and reliability. Moreover, I authored the Software Requirement Specification (SRS) document to outline the system's functionalities and requirements.",
@@ -106,7 +105,6 @@ const Experience = () => {
       achievements: [
         "Developed the Umami Admin Portal, a centralized dashboard for managing merchant accounts.",
         "Authored the Software Requirement Specification (SRS) document",
-        
       ],
     },
     {
@@ -120,7 +118,7 @@ const Experience = () => {
       achievements: [
         "Developed screen Admin Portal for managing cleaning and pest-control services.",
         "Integrated Api for dynamic data fetching and state management.",
-        "Implemented a full-featured Mini App integrated with ABA Bank"
+        "Implemented a full-featured Mini App integrated with ABA Bank",
       ],
     },
   ];
@@ -171,7 +169,10 @@ const Experience = () => {
   );
 
   return (
-    <section id="experience" className="section-padding bg-gradient-to-br from-slate-50 via-white to-teal-50">
+    <section
+      id="experience"
+      className="section-padding bg-gradient-to-br from-slate-50 via-white to-teal-50"
+    >
       <div className="container">
         <motion.div
           initial={{ opacity: 0, y: 60 }}
@@ -231,7 +232,7 @@ const Experience = () => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
-              Internships
+              Industry Experience
             </motion.button>
           </div>
         </motion.div>
@@ -253,14 +254,13 @@ const Experience = () => {
                 ).map((project, index) => (
                   <motion.div
                     key={project.title}
-                    initial={{ opacity: 0, y: 50, scale: 0.9 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-50px" }}
                     transition={{
-                      duration: 0.5,
-                      delay: index * 0.1,
-                      type: "spring",
-                      stiffness: 100,
+                      duration: 0.6,
+                      delay: index * 0.15,
+                      ease: "easeOut",
                     }}
                     whileHover={{
                       y: -8,
@@ -392,14 +392,13 @@ const Experience = () => {
                 ).map((experience, index) => (
                   <motion.div
                     key={experience.title}
-                    initial={{ opacity: 0, x: -50, scale: 0.95 }}
-                    whileInView={{ opacity: 1, x: 0, scale: 1 }}
+                    initial={{ opacity: 0, y: 40 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, margin: "-50px" }}
                     transition={{
                       duration: 0.6,
-                      delay: index * 0.2,
-                      type: "spring",
-                      stiffness: 80,
+                      delay: index * 0.15,
+                      ease: "easeOut",
                     }}
                     whileHover={{
                       scale: 1.02,
