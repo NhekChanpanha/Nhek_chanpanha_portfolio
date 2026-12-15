@@ -2,6 +2,8 @@ import React from 'react'
 import { motion } from 'framer-motion'
 import { FaReact, FaNodeJs, FaHtml5, FaCss3Alt, FaJs, FaGitAlt, FaGithub, FaDatabase } from 'react-icons/fa'
 import { SiTypescript, SiNextdotjs, SiExpress, SiMongodb, SiMysql, SiTailwindcss, SiPostman, SiVisualstudiocode, SiBootstrap, SiFigma, SiOpenai, SiShadow, SiFirebase, SiGoogleanalytics, SiDocker, SiDigitalocean, SiFastapi, SiPython } from 'react-icons/si'
+import SkillGlobe from './SkillGlobe'
+import ShootingStars from './ShootingStars'
 
 const Skills = () => {
   const skillCategories = [
@@ -44,9 +46,16 @@ const Skills = () => {
     }
   ]
 
+  const allSkills = skillCategories.flatMap((category) => category.skills)
+
   return (
-    <section id="skills" className="section-padding bg-gray-50">
-      <div className="container">
+    <section
+      id="skills"
+      className="section-padding relative overflow-hidden bg-gray-50"
+    >
+      {/* Twinkling stars and shooting stars behind the Earth */}
+      <ShootingStars />
+      <div className="container relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -62,67 +71,23 @@ const Skills = () => {
           </p>
         </motion.div>
 
-        <div className="space-y-16">
-          {skillCategories.map((category, categoryIndex) => (
-            <motion.div
-              key={category.title}
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: categoryIndex * 0.1 }}
-              viewport={{ once: true }}
-            >
-              {/* Category Title */}
-              <div className="text-left mb-8">
-                <h3 className="text-3xl font-bold text-gray-900 mb-2">
-                  {category.title}
-                </h3>
-                <div className="w-16 h-1 bg-gradient-to-r from-primary to-secondary"></div>
-              </div>
-
-              {/* Skills Grid - 2 columns */}
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {category.skills.map((skill, skillIndex) => (
-                  <motion.div
-                    key={skill.name}
-                    initial={{ opacity: 0, x: -50 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.5, delay: skillIndex * 0.1 }}
-                    viewport={{ once: true }}
-                    className="flex items-center justify-between p-5 bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 group border border-gray-100"
-                  >
-                    {/* Logo and Name */}
-                    <div className="flex items-center space-x-4">
-                      <skill.icon 
-                        className="w-8 h-8 group-hover:scale-110 transition-transform duration-300"
-                        style={{ color: skill.color }}
-                      />
-                      <span className="font-medium text-gray-700 group-hover:text-gray-900 transition-colors duration-300">
-                        {skill.name}
-                      </span>
-                    </div>
-
-                    {/* Percentage */}
-                    <div className="flex items-center space-x-3">
-                      {/* Progress Bar */}
-                      <div className="w-24 h-3 bg-gray-200 rounded-full overflow-hidden">
-                        <motion.div
-                          className="h-full bg-gradient-to-r from-primary to-secondary rounded-full"
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${skill.percentage}%` }}
-                          transition={{ duration: 1, delay: skillIndex * 0.1 }}
-                          viewport={{ once: true }}
-                        />
-                      </div>
-                      {/* Percentage Text */}
-                      <span className="text-sm font-semibold text-gray-600 min-w-[3rem] text-right">
-                        {skill.percentage}%
-                      </span>
-                    </div>
-                  </motion.div>
-                ))}
-              </div>
-            </motion.div>
-          ))}
+        <div className="mx-auto max-w-xl">
+          {/* The Earth, circled by every skill */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.9 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="text-center"
+          >
+            <SkillGlobe skills={allSkills} />
+            <p className="mt-4 text-sm text-gray-500">
+              Drag to spin the globe &middot;{' '}
+              <span className="inline-flex items-center gap-1.5">
+                <span className="inline-block h-2 w-2 rounded-full bg-accent" /> Based in Phnom Penh, Cambodia
+              </span>
+            </p>
+          </motion.div>
         </div>
       </div>
     </section>
